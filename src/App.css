@@ -1,0 +1,668 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.App {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Dashboard Styles */
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-header h1 {
+  font-size: 2.5em;
+  color: #4a5568;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.user-stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.score-display {
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  padding: 15px 30px;
+  border-radius: 15px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.score-label {
+  display: block;
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+
+.score-value {
+  display: block;
+  font-size: 2em;
+  margin-top: 5px;
+}
+
+/* Badges Section */
+.badges-section {
+  margin-bottom: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.badges-section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #4a5568;
+}
+
+.badges-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.badge.earned {
+  background: linear-gradient(135deg, #ffd700, #ffed4a);
+  box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+  color: #333;
+}
+
+.badge.locked {
+  background: #e2e8f0;
+  color: #a0aec0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.badge-icon {
+  font-size: 2em;
+  margin-bottom: 5px;
+}
+
+.badge-name {
+  font-size: 0.8em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Missions Section */
+.missions-section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 40px;
+}
+
+.missions-section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #4a5568;
+}
+
+.missions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.mission-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.mission-card:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+}
+
+.mission-card.completed {
+  border-color: #48bb78;
+  background: linear-gradient(135deg, #f0fff4, #c6f6d5);
+}
+
+.mission-icon {
+  font-size: 3em;
+  margin-bottom: 15px;
+}
+
+.mission-card h3 {
+  color: #2d3748;
+  margin-bottom: 10px;
+  font-size: 1.3em;
+}
+
+.mission-card p {
+  color: #718096;
+  margin-bottom: 10px;
+}
+
+.mission-points {
+  font-weight: bold;
+  color: #4299e1;
+  font-size: 1.1em;
+}
+
+.mission-btn {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1em;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #4299e1, #3182ce);
+  color: white;
+}
+
+.start-btn:hover {
+  background: linear-gradient(135deg, #3182ce, #2c5282);
+  transform: translateY(-2px);
+}
+
+.completed-btn {
+  background: #48bb78;
+  color: white;
+  cursor: not-allowed;
+}
+
+/* Game Container Styles */
+.game-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.game-container h2 {
+  text-align: center;
+  color: #4a5568;
+  margin-bottom: 25px;
+}
+
+/* Quiz Styles */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4299e1, #48bb78);
+  transition: width 0.3s ease;
+}
+
+.question-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+
+.question-card h3 {
+  color: #2d3748;
+  margin-bottom: 15px;
+}
+
+.question-card p {
+  color: #4a5568;
+  margin-bottom: 20px;
+  font-size: 1.1em;
+}
+
+.options {
+  display: grid;
+  gap: 15px;
+}
+
+.option-btn {
+  padding: 15px 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.option-btn:hover {
+  border-color: #4299e1;
+  background: #ebf8ff;
+  transform: translateX(5px);
+}
+
+/* Timer Styles */
+.timer {
+  text-align: center;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #e53e3e;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: rgba(254, 178, 178, 0.3);
+  border-radius: 10px;
+}
+
+/* Tap Game Styles */
+.tap-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.tap-btn {
+  padding: 20px;
+  border: none;
+  border-radius: 15px;
+  background: #4ecdc4;
+  color: white;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tap-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(78, 205, 196, 0.4);
+}
+
+/* Sorting Game Styles */
+.sorting-game {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  margin: 25px 0;
+}
+
+.items-to-sort h3,
+.drop-zones h4 {
+  color: #2d3748;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.sortable-item {
+  background: linear-gradient(135deg, #ff9a9e, #fecfef);
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  cursor: grab;
+  text-align: center;
+  font-weight: bold;
+  color: #2d3748;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.sortable-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.drop-zones {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drop-zone {
+  min-height: 150px;
+  padding: 15px;
+  border: 3px dashed #cbd5e0;
+  border-radius: 15px;
+  background: rgba(237, 242, 247, 0.5);
+  transition: all 0.3s ease;
+}
+
+.drop-zone.prevention {
+  border-color: #48bb78;
+  background: rgba(72, 187, 120, 0.1);
+}
+
+.drop-zone.symptoms {
+  border-color: #ed8936;
+  background: rgba(237, 137, 54, 0.1);
+}
+
+.placed-item {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Matching Game Styles */
+.matching-game {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin: 25px 0;
+}
+
+.habits-column,
+.frequencies-column {
+  text-align: center;
+}
+
+.habits-column h3,
+.frequencies-column h3 {
+  color: #2d3748;
+  margin-bottom: 20px;
+}
+
+.match-btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.match-btn:hover:not(.matched) {
+  border-color: #4299e1;
+  background: #ebf8ff;
+  transform: scale(1.05);
+}
+
+.match-btn.selected {
+  border-color: #feca57;
+  background: #fff3cd;
+  box-shadow: 0 0 15px rgba(254, 202, 87, 0.5);
+}
+
+.match-btn.matched {
+  border-color: #48bb78;
+  background: #f0fff4;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Button Styles */
+.primary-btn {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: block;
+  margin: 20px auto;
+}
+
+.primary-btn:hover {
+  background: linear-gradient(135deg, #38a169, #2f855a);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(72, 187, 120, 0.4);
+}
+
+.back-btn {
+  background: #718096;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.back-btn:hover {
+  background: #4a5568;
+  transform: translateY(-2px);
+}
+
+/* Dashboard Footer */
+.dashboard-footer {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 25px;
+  border-radius: 15px;
+  color: #4a5568;
+}
+
+.dashboard-footer p {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+.progress-stats {
+  font-weight: bold;
+  color: #4299e1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .App {
+    padding: 10px;
+  }
+  
+  .dashboard-header h1 {
+    font-size: 2em;
+  }
+  
+  .missions-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .badges-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .sorting-game {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .matching-game {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .tap-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 20px;
+  }
+  
+  .dashboard-header h1 {
+    font-size: 1.8em;
+  }
+  
+  .mission-card {
+    padding: 20px;
+  }
+  
+  .game-container {
+    padding: 20px;
+  }
+  
+  .badge {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .badge-icon {
+    font-size: 1.5em;
+  }
+  
+  .badge-name {
+    font-size: 0.7em;
+  }
+}
+
+/* Animation Classes */
+.shake {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Loading and Success States */
+.success-message {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  margin: 20px 0;
+  box-shadow: 0 5px 15px rgba(72, 187, 120, 0.3);
+}
+
+.error-message {
+  background: linear-gradient(135deg, #e53e3e, #c53030);
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  margin: 20px 0;
+  box-shadow: 0 5px 15px rgba(229, 62, 62, 0.3);
+}
+
+/* Game Specific Animations */
+.mission-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.mission-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: all 0.6s;
+  opacity: 0;
+}
+
+.mission-card:hover::before {
+  animation: shine 0.6s ease-in-out;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+}
+
+/* Accessibility */
+.option-btn:focus,
+.tap-btn:focus,
+.match-btn:focus,
+.primary-btn:focus,
+.back-btn:focus,
+.mission-btn:focus {
+  outline: 3px solid #4299e1;
+  outline-offset: 2px;
+}
+
+/* Additional Interactive Elements */
+.sortable-item:active {
+  cursor: grabbing;
+  transform: rotate(5deg) scale(1.1);
+}
+
+.tap-btn:active {
+  transform: scale(0.95);
+}
+
+/* Score Animation */
+@keyframes scoreIncrease {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); color: #ffd700; }
+  100% { transform: scale(1); }
+}
+
+.score-value.animate {
+  animation: scoreIncrease 0.6s ease-in-out;
+}
